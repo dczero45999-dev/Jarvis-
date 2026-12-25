@@ -24,10 +24,15 @@ jobs:
       - name: Install frontend dependencies
         run: npm install
 
-      - name: Extract project archive
+       - name: Extract project archive
         run: 7z x OpenJarvis-desktop-v1.0.5.7z
-      - name: Initialize and Build Android app
-        run: |
+       - name: Initialize and Build Android app
+         run: |
+          if [ -d "src/src" ]; then
+            cp -r src/src/* src/
+            rm -rf src/src
+          fi
           npm run tauri android init
           npm run tauri android build
+
 
