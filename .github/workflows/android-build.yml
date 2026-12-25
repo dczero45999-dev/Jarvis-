@@ -26,4 +26,6 @@ jobs:
 
       - name: Extract project archive
         run: 7z x OpenJarvis-desktop-v1.0.5.7z
+      - name: Build Android app
+        run: npm run tauri android
         
