@@ -1,0 +1,26 @@
+name: Build Android
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      - name: Unzip frontend archives
+        run: |
+          unzip -q public.zip -d public/
+          unzip -q scripts.zip -d scripts/
+          unzip -q src.zip -d src/
+          unzip -q src-tauri.zip -d src-tauri/
+          rm *.zip
+
+      - name: Install frontend dependencies
+        run: npm install
+
