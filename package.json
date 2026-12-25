@@ -11,7 +11,7 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
-    "build:tauri": "vite build --outDir dist"
+    "build:tauri": "vite build --outDir dist",
 
     "preview": "vite preview",
     "tauri": "tauri",
