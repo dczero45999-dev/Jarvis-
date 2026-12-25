@@ -24,3 +24,6 @@ jobs:
       - name: Install frontend dependencies
         run: npm install
 
+      - name: Extract project archive
+        run: 7z x OpenJarvis-desktop-v1.0.5.7z
+        
